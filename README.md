@@ -104,6 +104,7 @@ Both modes pass WCAG AA with no adjustments and no outstanding contrast suggesti
 ## Files
 
 - `index.html` : the site
+- `other/index.html` : UV pieces that are not deep sea (served at `/other/`), sharing the home page's styles by copy
 - `images/` : `<handle>-day.webp` and `<handle>-uv.webp` pairs, committed
 - `raw/` : source PNGs and the Lightroom UV exports, gitignored
 - `optimize-images.sh` : raw PNG/JPEG to web WebP
