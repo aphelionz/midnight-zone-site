@@ -320,6 +320,17 @@ h2 {
 .meta .d { display: block; color: var(--muted); font-size: 12.5px; margin-top: 3px; }
 .meta .p { display: block; margin-top: 7px; font-size: 14px; font-weight: 600; color: var(--accent-3); }
 
+/* ---------- sections (home) ----------
+   The home page no longer lists every piece: it offers the two bodies of
+   work as two big cards, each a day/UV pair so the switch still has
+   something to transform. Same aspect for both so they sit level. */
+.sections { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-bottom: 12px; }
+@media (max-width: 640px) { .sections { grid-template-columns: 1fr; } }
+.section .pair { aspect-ratio: 3 / 2; }
+.section .pair img.day { height: 100%; object-fit: cover; }
+.section .meta .t { font-size: 24px; }
+.section .meta .d { font-size: 14px; }
+
 /* ---------- venue + visit ---------- */
 
 .band {
@@ -415,196 +426,34 @@ footer p { margin: 0 0 6px; }
 
 <section class="wrap">
   <div class="grid-head">
-    <h2>Fourteen originals</h2>
+    <h2>Pick a depth</h2>
     <p>One of a kind, every one. Available singly or as the complete body.</p>
   </div>
 
-  <div class="grid">
+  <div class="sections">
 
-
-
-    <a class="piece" href="https://fishcitystudios.com/products/love-angler-fish">
+    <a class="piece section" href="deep-sea/">
       <span class="pair">
-        <img class="day" src="images/love-angler-fish-day.webp" width="1200" height="1039" alt="Love Angler Fish: a magenta fish with a wide toothy grin, its lure curling forward from its head into a pink heart." loading="eager">
+        <img class="day" src="images/love-angler-fish-day.webp" width="1200" height="1039" alt="" loading="eager">
         <img class="uv" src="images/love-angler-fish-uv.webp" width="1200" height="1039" alt="" aria-hidden="true" loading="eager">
       </span>
       <span class="meta">
-        <span class="t">Love Angler Fish</span>
-        <span class="d">Acrylic with oil on wood &middot; 5.5 &times; 4.5 in</span>
-        <span class="p">$75</span>
+        <span class="t">Deep Sea</span>
+        <span class="d">The fish, from a thousand meters down &middot; six paintings</span>
       </span>
     </a>
 
-    <a class="piece" href="https://fishcitystudios.com/products/incoming">
+    <a class="piece section" href="flying-high/">
       <span class="pair">
-        <img class="day" src="images/incoming-day.webp" width="1200" height="980" alt="Incoming: a red figure at the left edge of a red room watching a pale glowing dome rise out of the water, in a red frame." loading="lazy">
-        <img class="uv" src="images/incoming-uv.webp" width="1200" height="980" alt="" aria-hidden="true" loading="lazy">
+        <img class="day" src="images/lion-day.webp" width="1200" height="800" alt="" loading="eager">
+        <img class="uv" src="images/lion-uv.webp" width="1200" height="800" alt="" aria-hidden="true" loading="eager">
       </span>
       <span class="meta">
-        <span class="t">Incoming</span>
-        <span class="d">Acrylic with oil on canvas board &middot; 21.75 &times; 17.5 in</span>
-        <span class="p">$950</span>
+        <span class="t">Flying High</span>
+        <span class="d">Everything that comes up for air &middot; nine paintings</span>
       </span>
     </a>
 
-    <a class="piece" href="https://fishcitystudios.com/products/atmosphere-on-loop">
-      <span class="pair">
-        <img class="day" src="images/atmosphere-on-loop-day.webp" width="1200" height="1483" alt="Atmosphere on Loop: a white moon ringed by an orange sun above a dark blue field scattered with small fish and stars." loading="lazy">
-        <img class="uv" src="images/atmosphere-on-loop-uv.webp" width="1200" height="1483" alt="" aria-hidden="true" loading="lazy">
-      </span>
-      <span class="meta">
-        <span class="t">Atmosphere on Loop</span>
-        <span class="d">Acrylic with oil on stretched canvas &middot; 16 &times; 20 in</span>
-        <span class="p">$995</span>
-      </span>
-    </a>
-
-    <a class="piece" href="https://fishcitystudios.com/products/i-knew-it">
-      <span class="pair">
-        <img class="day" src="images/i-knew-it-day.webp" width="1200" height="967" alt="I KNEW IT!: a large pale fish curving through a rainbow arc, trailed by a stream of small purple and green fish." loading="lazy">
-        <img class="uv" src="images/i-knew-it-uv.webp" width="1200" height="967" alt="" aria-hidden="true" loading="lazy">
-      </span>
-      <span class="meta">
-        <span class="t">I KNEW IT!</span>
-        <span class="d">Acrylic with oil on canvas &middot; 20 &times; 16 in</span>
-        <span class="p">$880</span>
-      </span>
-    </a>
-
-    <a class="piece" href="https://fishcitystudios.com/products/sardines-1">
-      <span class="pair">
-        <img class="day" src="images/sardines-1-day.webp" width="1200" height="1572" alt="Sardines #1: three small fish threading through orange and green kelp fronds against a pale blue ground." loading="lazy">
-        <img class="uv" src="images/sardines-1-uv.webp" width="1200" height="1572" alt="" aria-hidden="true" loading="lazy">
-      </span>
-      <span class="meta">
-        <span class="t">Sardines #1</span>
-        <span class="d">Acrylic with oil on stretched canvas &middot; 12 &times; 16 in</span>
-        <span class="p">$600</span>
-      </span>
-    </a>
-
-    <a class="piece" href="https://fishcitystudios.com/products/spotlight-cuttlefish">
-      <span class="pair">
-        <img class="day" src="images/spotlight-cuttlefish-day.webp" width="1200" height="359" alt="Spotlight Cuttlefish: a long horizontal red panel of patterned faces, with a pale creature surfacing at the right end." loading="lazy">
-        <img class="uv" src="images/spotlight-cuttlefish-uv.webp" width="1200" height="359" alt="" aria-hidden="true" loading="lazy">
-      </span>
-      <span class="meta">
-        <span class="t">Spotlight Cuttlefish</span>
-        <span class="d">Acrylic with oil on wood &middot; 16.5 &times; 4.5 in</span>
-        <span class="p">$175</span>
-      </span>
-    </a>
-
-    <a class="piece" href="https://fishcitystudios.com/products/cracked">
-      <span class="pair">
-        <img class="day" src="images/cracked-day.webp" width="1200" height="1468" alt="Cracked: a tall dark figure with an orange head standing on a yellow floor, orange scribbled light breaking behind it." loading="lazy">
-        <img class="uv" src="images/cracked-uv.webp" width="1200" height="1468" alt="" aria-hidden="true" loading="lazy">
-      </span>
-      <span class="meta">
-        <span class="t">Cracked</span>
-        <span class="d">Acrylic with oil on canvas &middot; 8 &times; 10 in</span>
-        <span class="p">$325</span>
-      </span>
-    </a>
-
-    <a class="piece" href="https://fishcitystudios.com/products/impressions">
-      <span class="pair">
-        <img class="day" src="images/impressions-day.webp" width="1200" height="1861" alt="Impressions: a dark-skinned figure with pale wings and a star overhead, above bands of red and teal filled with fish and flowers." loading="lazy">
-        <img class="uv" src="images/impressions-uv.webp" width="1200" height="1861" alt="" aria-hidden="true" loading="lazy">
-      </span>
-      <span class="meta">
-        <span class="t">Impressions</span>
-        <span class="d">Acrylic with oil on wood &middot; 7.5 &times; 12 in</span>
-        <span class="p">$275</span>
-      </span>
-    </a>
-
-
-
-
-
-    <a class="piece" href="https://fishcitystudios.com/products/surprise-guest">
-      <span class="pair">
-        <img class="day" src="images/surprise-guest-day.webp" width="1200" height="575" alt="Surprise Guest: a long horizontal panel with a blonde girl in a pink bow flanked by two white ghosts on deep blue." loading="lazy">
-        <img class="uv" src="images/surprise-guest-uv.webp" width="1200" height="575" alt="" aria-hidden="true" loading="lazy">
-      </span>
-      <span class="meta">
-        <span class="t">Surprise Guest</span>
-        <span class="d">Acrylic with oil on wood &middot; 12 &times; 5.25 in</span>
-        <span class="p">$150</span>
-      </span>
-    </a>
-
-    <a class="piece" href="https://fishcitystudios.com/products/bigmouth">
-      <span class="pair">
-        <img class="day" src="images/bigmouth-day.webp" width="1200" height="723" alt="Bigmouth: a bright green fish with a long open jaw on a deep green ground flecked with yellow dots." loading="lazy">
-        <img class="uv" src="images/bigmouth-uv.webp" width="1200" height="723" alt="" aria-hidden="true" loading="lazy">
-      </span>
-      <span class="meta">
-        <span class="t">Bigmouth</span>
-        <span class="d">Acrylic with oil on wood &middot; 8 &times; 4.25 in</span>
-        <span class="p">$85</span>
-      </span>
-    </a>
-
-    <a class="piece" href="https://fishcitystudios.com/products/fearless">
-      <span class="pair">
-        <img class="day" src="images/fearless-day.webp" width="1200" height="1150" alt="Fearless: a yellow fish and an orange fish facing each other across a red and teal field, a white sun between them." loading="lazy">
-        <img class="uv" src="images/fearless-uv.webp" width="1200" height="1150" alt="" aria-hidden="true" loading="lazy">
-      </span>
-      <span class="meta">
-        <span class="t">Fearless</span>
-        <span class="d">Acrylic with oil on wood &middot; 4.5 &times; 4.5 in</span>
-        <span class="p">$65</span>
-      </span>
-    </a>
-
-    <a class="piece" href="https://fishcitystudios.com/products/medicate">
-      <span class="pair">
-        <img class="day" src="images/medicate-day.webp" width="1200" height="1692" alt="Medicate: a pale abstract field of yellow and white washes over a dark ground, a red and magenta bloom low on the left." loading="lazy">
-        <img class="uv" src="images/medicate-uv.webp" width="1200" height="1692" alt="" aria-hidden="true" loading="lazy">
-      </span>
-      <span class="meta">
-        <span class="t">Medicate</span>
-        <span class="d">Mixed media on wood &middot; 12.5 &times; 18 in</span>
-        <span class="p">$700</span>
-      </span>
-    </a>
-
-    <a class="piece" href="https://fishcitystudios.com/products/visiting">
-      <span class="pair">
-        <img class="day" src="images/visiting-day.webp" width="1200" height="1832" alt="Visiting: a red-robed figure standing waist-deep at the water's edge beneath a glowing yellow sun, a starry sky above." loading="lazy">
-        <img class="uv" src="images/visiting-uv.webp" width="1200" height="1832" alt="" aria-hidden="true" loading="lazy">
-      </span>
-      <span class="meta">
-        <span class="t">Visiting</span>
-        <span class="d">Mixed media on wood &middot; 6 &times; 9 in</span>
-        <span class="p">$170</span>
-      </span>
-    </a>
-
-    <a class="piece" href="https://fishcitystudios.com/products/a-walk-in-the-woods">
-      <span class="pair">
-        <img class="day" src="images/a-walk-in-the-woods-day.webp" width="1200" height="3853" alt="A Walk in the Woods: a tall narrow panel, a figure in a red coat looking left below a dark wood where small white figures drift among the branches." loading="lazy">
-        <img class="uv" src="images/a-walk-in-the-woods-uv.webp" width="1200" height="3853" alt="" aria-hidden="true" loading="lazy">
-      </span>
-      <span class="meta">
-        <span class="t">A Walk in the Woods</span>
-        <span class="d">Mixed media on wood &middot; 5.5 &times; 17.5 in</span>
-        <span class="p">$300</span>
-      </span>
-    </a>
-
-  </div>
-</section>
-
-<section class="wrap">
-  <div class="band">
-    <h2>Not everything glows underwater</h2>
-    <p>Amy's UV work runs beyond the deep sea. The pieces that live above the waterline have their own page.</p>
-    <div class="cta-row">
-      <a class="btn ghost" href="other/">See the other UV work</a>
-    </div>
   </div>
 </section>
 
