@@ -104,6 +104,10 @@ Both modes pass WCAG AA with no adjustments and no outstanding contrast suggesti
 ## Files
 
 - `index.html` : the site
+- `deep-sea/index.html` : the fish pieces (served at `/deep-sea/`)
+- `flying-high/index.html` : everything else, the lion included (served at `/flying-high/`)
+
+The home page links to the two section pages instead of listing every piece. Each section page carries a copy of the home page's `<style>` and switch script (there is no build step), so a style change on one has to be copied to the others.
 - `images/` : `<handle>-day.webp` and `<handle>-uv.webp` pairs, committed
 - `raw/` : source PNGs and the Lightroom UV exports, gitignored
 - `optimize-images.sh` : raw PNG/JPEG to web WebP

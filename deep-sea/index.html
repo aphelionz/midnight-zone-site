@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-light="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Deep Sea &middot; The Midnight Zone</title>
+<meta name="description" content="The fish of The Midnight Zone: UV-reactive paintings by Amy Chace, one picture in daylight and another under blacklight.">
+<meta property="og:title" content="Deep Sea &middot; The Midnight Zone">
+<meta property="og:description" content="The fish of The Midnight Zone: UV-reactive paintings by Amy Chace, one picture in daylight and another under blacklight.">
+<meta property="og:image" content="https://themidnightzone.art/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://themidnightzone.art/deep-sea/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfaff">
+<link rel="icon" href="../images/love-angler-fish-day.webp">
+
+<script>
+  /* Pre-paint, so there is no flash. Two independent axes:
+     data-theme is the chrome and belongs to the system; there is no site
+     control for it and nothing stored. data-light is the artwork lighting,
+     the thing the big switch drives. Everyone lands in daylight and causes
+     the reveal themselves; a visitor's choice persists across visits. */
+  (() => {
+    var dark = window.matchMedia
+      && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    var uv = false;
+    try { uv = localStorage.getItem("light") === "uv"; } catch (_) {}
+    document.documentElement.setAttribute("data-light", uv ? "uv" : "day");
+  })();
+</script>
+
+<style>
+/* ---------- type ----------
+   Self-hosted, because every one of these sites holds a zero-third-party-
+   request rule. Both OFL, licences in fonts/.
+
+   Fraunces (display): a variable serif whose SOFT axis bends the curves and
+   whose WONK axis swaps in flowing alternates for g h m n s. Set warm but
+   restrained, so it reads as current and kelp rather than as a cartoon.
+   Manrope (body): quiet humanist sans, open apertures, stays out of the way.
+
+   Do not run fraunces.woff2 through pyftsubset to save weight. WONK works by
+   GSUB FeatureVariations, and the subsetter does not close over those: it
+   keeps the feature records but prunes the .alt glyphs they point at, so the
+   axis silently goes inert and the headline quietly loses its character.
+   Verified by measuring 'ghmns' at WONK 0 vs 1. The full face is 190KB, which
+   is noise beside 4.3MB of artwork. */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces.woff2") format("woff2-variations");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/manrope.woff2") format("woff2-variations");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "Fraunces", Palatino, "Palatino Linotype", Georgia, serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Palette Forge 4.7.0 · seed "ocean" · analogous · mode both
+   Locks, both measured rather than chosen:
+   --accent  #8f00ff : the chromaticity of 365nm, computed from the tabulated
+     CIE 1931 2-degree observer (x=0.1752, y=0.0053, the violet corner of the
+     spectral locus), desaturated 12.6% into sRGB gamut. Caveat: 365nm is
+     invisible, ~0.0065% of peak eye response, so this is the hue a 365nm
+     stimulus would carry if it were bright enough to see. The hue is flat
+     across the near-UV band (395nm computes to #8e00ff), so the booth's
+     unmeasured wavelength does not change it.
+   --accent-2 #c15428 : centroid of 38,917 saturated warm pixels measured
+     across all 18 paintings. The work is ~62% reds through yellows, so a
+     violet room throws it forward instead of competing with it.
+   Both modes pass WCAG AA with no adjustments. */
+:root {
+  --background: #fbfaff;
+  --surface: #eceaf2;
+  --text: #1b1920;
+  --muted: #605a6d;
+  --border: #d1ceda;
+  --accent: #8f00ff;
+  --accent-2: #c15428;
+  --accent-3: #940087;
+  --accent-hover: #7d00e1;
+  --on-accent: #fbf9ff;
+  --focus-ring: #9459e8;
+  --card-hover: #e2dfea;
+  --glow: none;
+}
+[data-theme="dark"] {
+  --background: #1f1b26;
+  --surface: #24212a;
+  --text: #f4f2f9;
+  --muted: #a7a1b5;
+  --border: #37343f;
+  --accent: #8f00ff;
+  --accent-2: #c15428;
+  --accent-3: #ee3fda;
+  --accent-hover: #9534ff;
+  --on-accent: #fbf9ff;
+  --focus-ring: #c8adff;
+  --card-hover: #2c2934;
+}
+
+/* The glow belongs to the booth, not to the chrome: it only appears when
+   the room is dark AND the blacklight art is up. Dark chrome showing the
+   daylight half stays matte. */
+[data-theme="dark"][data-light="uv"] { --glow: 0 0 44px -8px rgba(143, 0, 255, 0.5); }
+
+/* The lighting axis breathes the background a step inside each theme:
+   daylight lifts the room, blacklight sinks it, whichever chrome the system
+   chose. Only --background moves (light #fbfaff/#efecf8, dark #1f1b26/#100e15,
+   day/uv); surfaces hold still so the cards keep their footing. The compound
+   rule keeps dark+uv deepest regardless of rule order. */
+[data-light="uv"] { --background: #efecf8; }
+[data-theme="dark"][data-light="uv"] { --background: #100e15; }
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+  transition: background 500ms ease, color 500ms ease;
+}
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+/* ---------- sonar ping in the headline ----------
+   A contact return: the emitter blips, two rings travel out and fade.
+   Rings are staggered by half the sweep so a second is always in flight,
+   and the interval is slow (3.6s) because a real ping waits for its echo. */
+
+.sonar {
+  position: relative; display: inline-block;
+  width: 0.30em; height: 0.30em; border-radius: 50%;
+  background: var(--accent); vertical-align: 0.28em;
+  margin-left: 0.26em;
+  animation: blip 3.6s ease-out infinite;
+}
+.sonar::before, .sonar::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 0.06em solid var(--accent);
+  animation: ping 3.6s cubic-bezier(0.12, 0.62, 0.36, 1) infinite;
+}
+.sonar::after { animation-delay: 1.8s; }
+
+@keyframes ping {
+  0%   { transform: scale(1);   opacity: 0.85; }
+  75%  { opacity: 0; }
+  100% { transform: scale(5.2); opacity: 0; }
+}
+@keyframes blip {
+  0%, 6%   { opacity: 1; box-shadow: 0 0 0.7em 0.06em var(--accent); }
+  40%, 100% { opacity: 0.5; box-shadow: 0 0 0 0 transparent; }
+}
+
+/* The switch lives in the hero, directly after the objection it answers.
+   Sized as the page's primary control rather than as chrome. */
+.switch { display: flex; align-items: center; margin-top: 30px; }
+
+.seg {
+  display: inline-flex; align-items: stretch;
+  border: 1px solid var(--border); border-radius: 999px;
+  overflow: hidden; background: var(--surface);
+  box-shadow: var(--glow);
+  transition: background 500ms ease, border-color 500ms ease, box-shadow 500ms ease;
+}
+.seg .mode {
+  display: inline-flex; align-items: center; gap: 9px;
+  border: 0; background: transparent; cursor: pointer;
+  color: var(--muted); padding: 14px 26px;
+  font: inherit; font-size: 16px; font-weight: 570;
+  letter-spacing: 0.01em; white-space: nowrap;
+  transition: background 220ms ease, color 220ms ease;
+}
+.seg .mode:hover { color: var(--text); }
+.seg .mode[aria-pressed="true"] {
+  background: var(--accent); color: var(--on-accent);
+}
+.seg .mode:focus-visible {
+  outline: 2px solid var(--focus-ring); outline-offset: -2px;
+}
+.seg svg { flex: none; }
+
+/* ---------- the mobile switch ----------
+   Narrow screens drop the segmented pair for one fixed button at the foot of
+   the viewport, so the control is reachable from anywhere in a long scroll
+   instead of only at the top. It names the mode it will switch TO: with no
+   visible partner to contrast against, naming the current mode reads as a
+   label rather than a control. Both faces are in the markup and CSS picks
+   one, so the label needs no JavaScript to stay correct. */
+.switch-fab { display: none; }
+
+@media (max-width: 640px) {
+  .switch { display: none; }
+
+  .switch-fab {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    position: fixed; z-index: 20;
+    /* centred with auto margins rather than left:50% + translateX(-50%): the
+       transform leaves an untransformed box hanging off the right edge, which
+       some engines count toward scrollWidth and turn into a phantom
+       horizontal scroll. */
+    left: 0; right: 0; margin-inline: auto; width: fit-content;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    border: 1px solid var(--border); border-radius: 999px;
+    background: var(--accent); color: var(--on-accent);
+    padding: 15px 26px; font: inherit; font-size: 16px; font-weight: 600;
+    letter-spacing: 0.01em; white-space: nowrap; cursor: pointer;
+    box-shadow: 0 8px 26px -8px rgba(0, 0, 0, 0.5), var(--glow);
+    transition: background 500ms ease, color 500ms ease, box-shadow 500ms ease;
+  }
+  .switch-fab:focus-visible {
+    outline: 2px solid var(--focus-ring); outline-offset: 3px;
+  }
+  .switch-fab svg { flex: none; }
+
+  /* the button is fixed, so the page needs somewhere to end underneath it */
+  body { padding-bottom: 92px; }
+}
+
+/* Show the face for the lighting you are NOT in. */
+[data-light="day"] .switch-fab .to-light,
+[data-light="uv"]  .switch-fab .to-dark { display: none; }
+
+/* ---------- hero ---------- */
+
+/* padding-block, not padding: .hero shares the element with .wrap and comes
+   later in the sheet at equal specificity, so the shorthand was silently
+   zeroing .wrap's 22px side padding and running the hero to both edges. */
+.hero { padding-block: 96px 56px; }
+h1 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144, "SOFT" 55, "WONK" 1;
+  font-size: clamp(42px, 8.4vw, 92px); line-height: 1.0;
+  letter-spacing: -0.022em; margin: 0 0 20px; font-weight: 620;
+  max-width: 14ch;
+}
+.lede {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 48, "SOFT" 60, "WONK" 1;
+  font-size: clamp(20px, 2.5vw, 27px); line-height: 1.35;
+  font-weight: 420; letter-spacing: -0.005em;
+  max-width: 34ch; margin: 0 0 22px; color: var(--text);
+}
+.hero p.body { max-width: 56ch; margin: 0 0 16px; color: var(--muted); font-size: 16.5px; }
+.hero strong { color: var(--text); font-weight: 600; }
+
+/* ---------- the grid ---------- */
+
+.grid-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+  margin: 0 0 22px; padding-top: 26px;
+  border-top: 1px solid var(--border);
+}
+h2 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 36, "SOFT" 50, "WONK" 0;
+  font-size: 29px; letter-spacing: -0.012em; margin: 0; font-weight: 580;
+}
+.grid-head p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+.grid { columns: 3; column-gap: 20px; padding-bottom: 12px; }
+@media (max-width: 900px) { .grid { columns: 2; } }
+@media (max-width: 560px) { .grid { columns: 1; } }
+
+.piece {
+  display: block; break-inside: avoid; margin: 0 0 20px;
+  text-decoration: none; color: inherit;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); overflow: hidden;
+  transition: border-color 200ms ease, transform 200ms ease,
+              background 500ms ease, box-shadow 300ms ease;
+}
+.piece:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--glow); }
+.piece:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+
+.pair { position: relative; display: block; line-height: 0; }
+.pair img { display: block; width: 100%; height: auto; transition: filter 500ms ease; }
+/* The UV frame is hand-cropped from a separate exposure, so its aspect ratio
+   only approximates the daylight frame's. object-fit keeps it from stretching:
+   it fills the daylight frame's box and centre-crops the overhang instead. */
+.pair .uv {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  opacity: 0; transition: opacity 550ms ease;
+}
+[data-light="uv"] .pair .uv { opacity: 1; }
+
+/* The two states the axes make possible need a hand each way. The daylight
+   shots are white-backdrop photos, so at full brightness on near-black chrome
+   they glare; pull them back a step. UV shots riding on light chrome get a
+   near-black matte behind the frame, so any sliver the crop leaves uncovered
+   reads as the dark room rather than as the card. */
+[data-theme="dark"] .pair .day { filter: brightness(0.92); }
+[data-light="uv"] .pair { background: #17141d; }
+
+.meta { display: block; padding: 13px 15px 15px; }
+.meta .t {
+  display: block; font-family: var(--font-display);
+  font-variation-settings: "opsz" 24, "SOFT" 50, "WONK" 0;
+  font-weight: 580; font-size: 18px; letter-spacing: -0.008em;
+}
+.meta .d { display: block; color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+.meta .p { display: block; margin-top: 7px; font-size: 14px; font-weight: 600; color: var(--accent-3); }
+
+/* ---------- venue + visit ---------- */
+
+.band {
+  margin-top: 34px; padding: 30px 30px 32px;
+  border: 1px solid var(--border); border-radius: 12px;
+  background: var(--surface);
+  transition: background 500ms ease, border-color 500ms ease;
+}
+.band h2 { margin-bottom: 12px; }
+.band p { margin: 0 0 14px; max-width: 62ch; color: var(--muted); font-size: 16px; }
+.band p strong { color: var(--text); font-weight: 600; }
+.band ul { margin: 0 0 18px; padding-left: 20px; color: var(--muted); font-size: 15.5px; }
+.band li { margin-bottom: 5px; }
+.band .total { color: var(--text); font-weight: 600; }
+
+/* On a 375px screen the band's own 30px sits inside .wrap's 22px, so the text
+   started 52px in and had 271px to live on. Pull both in. */
+@media (max-width: 640px) {
+  .wrap { padding: 0 18px; }
+  .hero { padding-block: 60px 44px; }
+  .band { margin-top: 26px; padding: 22px 20px 24px; }
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 20px; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent);
+  text-decoration: none; font-weight: 600; font-size: 15px;
+  border: 1px solid transparent;
+  transition: background 180ms ease, transform 180ms ease;
+}
+.btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.btn.ghost { background: transparent; color: var(--text); border-color: var(--border); }
+.btn.ghost:hover { background: var(--card-hover); border-color: var(--accent); }
+
+.cta-row { display: flex; flex-wrap: wrap; gap: 11px; }
+
+footer {
+  margin-top: 46px; padding: 28px 0 44px;
+  border-top: 1px solid var(--border);
+  color: var(--muted); font-size: 13.5px;
+  transition: border-color 500ms ease;
+}
+footer a { color: var(--accent-3); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer p { margin: 0 0 6px; }
+
+/* ---------- motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- section pages ---------- */
+.back { display: inline-block; margin-bottom: 26px; color: var(--muted); text-decoration: none; font-size: 14.5px; }
+.back:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+<main>
+
+<section class="hero wrap">
+  <a class="back" href="../">&larr; The Midnight Zone</a>
+  <h1>Deep Sea<span class="sonar" aria-hidden="true"></span></h1>
+  <p class="lede">The fish, from a thousand meters down.</p>
+  <p class="body">Anglerfish, cuttlefish, sardines, a bigmouth and what rises out of the water, each painted twice: once for daylight, once in UV pigment for the dark.</p>
+  <div class="switch">
+    <span class="seg" role="group" aria-label="Daylight or blacklight">
+      <button class="mode" data-light="day" aria-pressed="true" aria-label="Daylight">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></svg>
+        <span>Daylight</span>
+      </button>
+      <button class="mode" data-light="uv" aria-pressed="false" aria-label="Blacklight">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <span>Blacklight</span>
+      </button>
+    </span>
+  </div>
+</section>
+
+<button class="switch-fab" type="button">
+  <span class="to-dark">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </span>
+  <span class="to-light">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></svg>
+  </span>
+  <span class="to-dark">Switch to blacklight</span>
+  <span class="to-light">Switch to daylight</span>
+</button>
+
+<section class="wrap">
+  <div class="grid-head">
+    <h2>Ten originals</h2>
+    <p>One of a kind, every one. Available singly or with the rest of the body.</p>
+  </div>
+
+  <div class="grid">
+
+    <a class="piece" href="mailto:mark@fishcitystudios.com?subject=Tricksters%20(UV%20painting%20by%20Amy%20Chace)">
+      <span class="pair">
+        <img class="day" src="../images/tricksters-day.webp" width="1200" height="960" alt="Tricksters: three long fish stacked across the canvas, a dark one, a red one and a pink one, each carrying a row of glowing yellow and turquoise orbs, with white mushrooms on the top fish's back." loading="eager">
+        <img class="uv" src="../images/tricksters-uv.webp" width="1200" height="960" alt="" aria-hidden="true" loading="eager">
+      </span>
+      <span class="meta">
+        <span class="t">Tricksters</span>
+        <span class="d">Acrylic, correction fluid and invisible UV ink on canvas &middot; 20 &times; 16 in</span>
+        <span class="p">$990</span>
+      </span>
+    </a>
+
+    <a class="piece" href="mailto:mark@fishcitystudios.com?subject=Unexpected%20Guest%20(UV%20painting%20by%20Amy%20Chace)">
+      <span class="pair">
+        <img class="day" src="../images/unexpected-guest-day.webp" width="1200" height="960" alt="Unexpected Guest: a swimmer crosses a red sky band at the top, above a big green fish whose side holds three portholes, each with a smaller fish inside." loading="eager">
+        <img class="uv" src="../images/unexpected-guest-uv.webp" width="1200" height="960" alt="" aria-hidden="true" loading="eager">
+      </span>
+      <span class="meta">
+        <span class="t">Unexpected Guest</span>
+        <span class="d">Acrylic and correction fluid on canvas &middot; 20 &times; 16 in</span>
+        <span class="p">$990</span>
+      </span>
+    </a>
+
+    <a class="piece" href="https://fishcitystudios.com/products/love-angler-fish">
+      <span class="pair">
+        <img class="day" src="../images/love-angler-fish-day.webp" width="1200" height="1039" alt="Love Angler Fish: a magenta fish with a wide toothy grin, its lure curling forward from its head into a pink heart." loading="eager">
+        <img class="uv" src="../images/love-angler-fish-uv.webp" width="1200" height="1039" alt="" aria-hidden="true" loading="eager">
+      </span>
+      <span class="meta">
+        <span class="t">Love Angler Fish</span>
+        <span class="d">Acrylic with oil on wood &middot; 5.5 &times; 4.5 in</span>
+        <span class="p">$75</span>
+      </span>
+    </a>
+
+
+    <a class="piece" href="https://fishcitystudios.com/products/atmosphere-on-loop">
+      <span class="pair">
+        <img class="day" src="../images/atmosphere-on-loop-day.webp" width="1200" height="1483" alt="Atmosphere on Loop: a white moon ringed by an orange sun above a dark blue field scattered with small fish and stars." loading="lazy">
+        <img class="uv" src="../images/atmosphere-on-loop-uv.webp" width="1200" height="1483" alt="" aria-hidden="true" loading="lazy">
+      </span>
+      <span class="meta">
+        <span class="t">Atmosphere on Loop</span>
+        <span class="d">Acrylic with oil on stretched canvas &middot; 16 &times; 20 in</span>
+        <span class="p">$995</span>
+      </span>
+    </a>
+
+
+    <a class="piece" href="https://fishcitystudios.com/products/sardines-1">
+      <span class="pair">
+        <img class="day" src="../images/sardines-1-day.webp" width="1200" height="1572" alt="Sardines #1: three small fish threading through orange and green kelp fronds against a pale blue ground." loading="lazy">
+        <img class="uv" src="../images/sardines-1-uv.webp" width="1200" height="1572" alt="" aria-hidden="true" loading="lazy">
+      </span>
+      <span class="meta">
+        <span class="t">Sardines #1</span>
+        <span class="d">Acrylic with oil on stretched canvas &middot; 12 &times; 16 in</span>
+        <span class="p">$600</span>
+      </span>
+    </a>
+
+    <a class="piece" href="https://fishcitystudios.com/products/spotlight-cuttlefish">
+      <span class="pair">
+        <img class="day" src="../images/spotlight-cuttlefish-day.webp" width="1200" height="359" alt="Spotlight Cuttlefish: a long horizontal red panel of patterned faces, with a pale creature surfacing at the right end." loading="lazy">
+        <img class="uv" src="../images/spotlight-cuttlefish-uv.webp" width="1200" height="359" alt="" aria-hidden="true" loading="lazy">
+      </span>
+      <span class="meta">
+        <span class="t">Spotlight Cuttlefish</span>
+        <span class="d">Acrylic with oil on wood &middot; 16.5 &times; 4.5 in</span>
+        <span class="p">$175</span>
+      </span>
+    </a>
+
+    <a class="piece" href="https://fishcitystudios.com/products/cracked">
+      <span class="pair">
+        <img class="day" src="../images/cracked-day.webp" width="1200" height="1468" alt="Cracked: a tall dark figure with an orange head standing on a yellow floor, orange scribbled light breaking behind it." loading="lazy">
+        <img class="uv" src="../images/cracked-uv.webp" width="1200" height="1468" alt="" aria-hidden="true" loading="lazy">
+      </span>
+      <span class="meta">
+        <span class="t">Cracked</span>
+        <span class="d">Acrylic with oil on canvas &middot; 8 &times; 10 in</span>
+        <span class="p">$325</span>
+      </span>
+    </a>
+    <a class="piece" href="https://fishcitystudios.com/products/impressions">
+      <span class="pair">
+        <img class="day" src="../images/impressions-day.webp" width="1200" height="1861" alt="Impressions: a dark-skinned figure with pale wings and a star overhead, above bands of red and teal filled with fish and flowers." loading="lazy">
+        <img class="uv" src="../images/impressions-uv.webp" width="1200" height="1861" alt="" aria-hidden="true" loading="lazy">
+      </span>
+      <span class="meta">
+        <span class="t">Impressions</span>
+        <span class="d">Acrylic with oil on wood &middot; 7.5 &times; 12 in</span>
+        <span class="p">$275</span>
+      </span>
+    </a>
+
+    <a class="piece" href="https://fishcitystudios.com/products/bigmouth">
+      <span class="pair">
+        <img class="day" src="../images/bigmouth-day.webp" width="1200" height="723" alt="Bigmouth: a bright green fish with a long open jaw on a deep green ground flecked with yellow dots." loading="lazy">
+        <img class="uv" src="../images/bigmouth-uv.webp" width="1200" height="723" alt="" aria-hidden="true" loading="lazy">
+      </span>
+      <span class="meta">
+        <span class="t">Bigmouth</span>
+        <span class="d">Acrylic with oil on wood &middot; 8 &times; 4.25 in</span>
+        <span class="p">$85</span>
+      </span>
+    </a>
+
+    <a class="piece" href="https://fishcitystudios.com/products/fearless">
+      <span class="pair">
+        <img class="day" src="../images/fearless-day.webp" width="1200" height="1150" alt="Fearless: a yellow fish and an orange fish facing each other across a red and teal field, a white sun between them." loading="lazy">
+        <img class="uv" src="../images/fearless-uv.webp" width="1200" height="1150" alt="" aria-hidden="true" loading="lazy">
+      </span>
+      <span class="meta">
+        <span class="t">Fearless</span>
+        <span class="d">Acrylic with oil on wood &middot; 4.5 &times; 4.5 in</span>
+        <span class="p">$65</span>
+      </span>
+    </a>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p><a href="../">&larr; Back to The Midnight Zone</a></p>
+  <p>Paintings &copy; Amy Chace. Shown and sold at Jon Sarkin's Fish City Studios, Gloucester MA.</p>
+</footer>
+
+<script>
+  (() => {
+    const root = document.documentElement;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const buttons = document.querySelectorAll(".mode");
+    /* Browser-chrome color tracks the page background, which both axes move. */
+    const CHROME = {
+      light: { day: "#fbfaff", uv: "#efecf8" },
+      dark:  { day: "#1f1b26", uv: "#100e15" }
+    };
+    function syncMeta() {
+      if (meta) meta.setAttribute("content",
+        CHROME[root.getAttribute("data-theme")][root.getAttribute("data-light")]);
+    }
+
+    /* Chrome follows the system, always; the page offers no control for it. */
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    function applyTheme(dark) {
+      root.setAttribute("data-theme", dark ? "dark" : "light");
+      syncMeta();
+    }
+    mq.addEventListener("change", e => applyTheme(e.matches));
+
+    /* Lighting is the product control. A choice sticks across visits. */
+    function applyLight(mode, persist) {
+      root.setAttribute("data-light", mode);
+      buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.light === mode)));
+      syncMeta();
+      if (persist) {
+        try { localStorage.setItem("light", mode); } catch (_) {}
+      }
+    }
+
+    buttons.forEach(b => b.addEventListener("click", () => applyLight(b.dataset.light, true)));
+    const fab = document.querySelector(".switch-fab");
+    if (fab) {
+      fab.addEventListener("click", () =>
+        applyLight(root.getAttribute("data-light") === "uv" ? "day" : "uv", true));
+    }
+
+    applyTheme(root.getAttribute("data-theme") === "dark");
+    applyLight(root.getAttribute("data-light") || "day", false);
+  })();
+</script>
+
+</body>
+</html>
